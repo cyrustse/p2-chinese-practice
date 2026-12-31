@@ -185,7 +185,7 @@ function renderCurrentQuestion() {
     const letters = ['A', 'B', 'C', 'D'];
     inputHtml = `
       <div class="options-grid" id="optionsGrid">
-        ${q.options
+        ${shuffleOptions(q.options)
           .map(
             (opt, idx) => `
           <button class="option-btn" data-val="${opt}">
@@ -498,7 +498,7 @@ function generatePrintSheet(withAnswers) {
 
       let body = '';
       if (q.type === 'choice') {
-        body = `<div class="print-options">${q.options.map((o, i) => `<div>${letters[i]}. ${o}</div>`).join('')}</div>`;
+        body = `<div class="print-options">${shuffleOptions(q.options).map((o, i) => `<div>${letters[i]}. ${o}</div>`).join('')}</div>`;
       } else {
         body = `<div class="print-blank">答：____________________</div>`;
       }
